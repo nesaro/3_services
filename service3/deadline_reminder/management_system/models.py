@@ -10,7 +10,7 @@ class Event(models.Model):
 class Reminder(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE)
     days_before = models.PositiveSmallIntegerField()
-    delivered_on = models.DateTimeField(null=True)
+    delivered_on = models.DateTimeField(null=True, db_index=True) #expensive but no time to get the partial index
 
     @property
     def implicit_datetime(self) -> datetime.datetime:
@@ -18,4 +18,4 @@ class Reminder(models.Model):
 
     class Meta:
         unique_together = (('event', 'days_before'),)
-        indexes = (models.Index(models.F("delivered_on__isnull"), name="is_delivered"),)
+        #indexes = (models.Index((models.F("delivered_on__isnull"), name="is_delivered"),)

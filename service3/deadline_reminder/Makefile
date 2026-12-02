@@ -1,4 +1,7 @@
 POSTGRES_DB_LABEL = 'postgres-deadline'
+runserver:
+	uv run manage.py runserver
+
 addpackages:
 	uv add django
 	uv add celery
@@ -17,9 +20,10 @@ initproject:
 initdjango:
 	uv run django-admin startproject deadline_reminder .
 
-runserver:
-	uv run manage.py runserver
-
 createapp:
 	uv run manage.py startapp management_system
 
+makemigrations:
+	uv run manage.py makemigrations management_system
+migrate:
+	uv run manage.py migrate
