@@ -1,4 +1,5 @@
 import datetime
+from  .models import Event
 DAYS_BEFORE_REMINDERS: set[int] = {1,3,7} # which days to send a reminder on
 
 def create_missing_reminders():

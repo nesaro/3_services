@@ -8,14 +8,14 @@ class Event(models.Model):
     message = models.CharField()
 
 class Reminder(models.Model):
-    event = models.ForeignKey(Event, on_delete=models.Cascade)
-    days_before = models.SmallPositiveIntegerField()
+    event = models.ForeignKey(Event, on_delete=models.CASCADE)
+    days_before = models.PositiveSmallIntegerField()
     delivered_on = models.DateTimeField(null=True)
 
     @property
-    def implicit_datetime(self):
+    def implicit_datetime(self) -> datetime.datetime:
         return self.event.due - datetime.timedelta(days=self.days_before)
 
     class Meta:
         unique_together = (('event', 'days_before'),)
-        indexes = (Index(F("delivered_on__isnull"), name="is_delivered"),)
+        indexes = (models.Index(models.F("delivered_on__isnull"), name="is_delivered"),)

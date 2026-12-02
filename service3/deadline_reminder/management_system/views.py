@@ -1,5 +1,11 @@
 import datetime
 from django.shortcuts import render
+from rest_framework import permissions, viewsets
 
-def add_event(title:str, msg:str, due_datetime:datetime.datetime) -> datetime.datetime:
-    ...
+from .serializers import EventSerializer
+from .models import Event
+
+class EventViewSet(viewsets.ModelViewSet):
+    queryset = Event.objects.all()
+    serializer_class = EventSerializer
+    permissions_classes = permissions
