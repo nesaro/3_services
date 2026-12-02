@@ -11,6 +11,11 @@ stopdb:
 	docker stop $(POSTGRES_DB_LABEL)
 
 # ran from parent directory
-init:
+initproject:
 	uv init --no-package deadline_reminder
 
+initdjango:
+	uv run django-admin startproject deadline_reminder .
+
+runserver:
+	uv run manage.py runserver
