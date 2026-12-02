@@ -19,3 +19,7 @@ initdjango:
 
 runserver:
 	uv run manage.py runserver
+
+createapp:
+	uv run manage.py startapp management_system
+
